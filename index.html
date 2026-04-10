@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="DataPe — Transfer mobile data packs to your contacts instantly. GPay for Mobile Data." />
+  <title>DataPe — Send Data Instantly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ═══════════════ MOBILE SHELL ═══════════════ -->
+  <div id="app-shell">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-time" id="status-time">10:25</span>
+      <div class="status-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <span class="status-battery">
+          <i class="fas fa-battery-three-quarters"></i>
+          <span>82%</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SPLASH SCREEN ═══════════════ -->
+    <section id="splash-screen" class="screen active">
+      <div class="splash-content">
+        <div class="splash-logo-ring">
+          <div class="splash-logo-inner">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+        </div>
+        <h1 class="splash-title">Data<span class="accent">Pe</span></h1>
+        <p class="splash-tagline">Transfer Data. Instantly.</p>
+        <div class="splash-loader">
+          <div class="splash-loader-bar"></div>
+        </div>
+      </div>
+      <div class="splash-particles" id="splash-particles"></div>
+    </section>
+
+    <!-- ═══════════════ AUTH SCREEN ═══════════════ -->
+    <section id="auth-screen" class="screen">
+      <div class="auth-container">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <h1>Welcome to Data<span class="accent">Pe</span></h1>
+          <p class="auth-subtitle">Enter your mobile number to get started</p>
+        </div>
+
+        <div class="auth-form" id="auth-form">
+          <!-- Step 1: Phone -->
+          <div class="auth-step active" id="auth-step-phone">
+            <div class="input-group">
+              <div class="input-prefix">+91</div>
+              <input
+                type="tel"
+                id="phone-input"
+                maxlength="10"
+                placeholder="Enter mobile number"
+                autocomplete="off"
+              />
+            </div>
+            <p class="input-hint">We'll send a verification code to this number</p>
+            <button class="btn-primary" id="btn-send-otp" disabled>
+              <span>Send OTP</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Step 2: OTP -->
+          <div class="auth-step" id="auth-step-otp">
+            <p class="otp-label">Enter the 4-digit OTP sent to <span id="otp-phone-display"></span></p>
+            <div class="otp-inputs" id="otp-inputs">
+              <input type="tel" maxlength="1" class="otp-box" data-index="0" autocomplete="off" />
+              <input type="tel" maxlength="1" class="otp-box" data-index="1" autocomplete="off" />
+              <input type="tel" maxlength="1" class="otp-box" data-index="2" autocomplete="off" />
+              <input type="tel" maxlength="1" class="otp-box" data-index="3" autocomplete="off" />
+            </div>
+            <p class="otp-hint">Demo OTP: <strong class="accent">1234</strong></p>
+            <button class="btn-primary" id="btn-verify-otp" disabled>
+              <span>Verify & Continue</span>
+              <i class="fas fa-shield-halved"></i>
+            </button>
+            <button class="btn-text" id="btn-back-phone">
+              <i class="fas fa-arrow-left"></i> Change number
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DASHBOARD SCREEN ═══════════════ -->
+    <section id="dashboard-screen" class="screen">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <div class="avatar" id="user-avatar">
+            <span id="avatar-letter">S</span>
+          </div>
+          <div class="dash-greeting">
+            <p class="greeting-sub">Good morning</p>
+            <h2 class="greeting-name" id="greeting-name">User</h2>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <button class="icon-btn" id="btn-notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge">2</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Balance Card -->
+      <div class="balance-card" id="balance-card">
+        <div class="balance-card-bg"></div>
+        <div class="balance-ring-container">
+          <svg class="balance-ring" viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00f5a0" />
+                <stop offset="100%" style="stop-color:#00d9f5" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <circle class="ring-bg" cx="100" cy="100" r="85" />
+            <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="85"
+              stroke="url(#ringGrad)" filter="url(#glow)" />
+          </svg>
+          <div class="balance-text">
+            <span class="balance-amount" id="balance-amount">1.5</span>
+            <span class="balance-unit">GB</span>
+            <p class="balance-label">Remaining</p>
+          </div>
+        </div>
+        <div class="balance-meta">
+          <div class="meta-item">
+            <i class="fas fa-arrow-up"></i>
+            <div>
+              <span class="meta-value" id="data-sent">0 MB</span>
+              <span class="meta-label">Sent</span>
+            </div>
+          </div>
+          <div class="meta-divider"></div>
+          <div class="meta-item">
+            <i class="fas fa-arrow-down"></i>
+            <div>
+              <span class="meta-value" id="data-received">0 MB</span>
+              <span class="meta-label">Received</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-card" id="btn-send-data">
+          <div class="action-icon send">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <span>Send Data</span>
+        </button>
+        <button class="action-card" id="btn-request-data">
+          <div class="action-icon request">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <span>Request</span>
+        </button>
+        <button class="action-card" id="btn-buy-data">
+          <div class="action-icon buy">
+            <i class="fas fa-cart-shopping"></i>
+          </div>
+          <span>Buy Packs</span>
+        </button>
+        <button class="action-card" id="btn-history">
+          <div class="action-icon history">
+            <i class="fas fa-clock-rotate-left"></i>
+          </div>
+          <span>History</span>
+        </button>
+      </div>
+
+      <!-- Recent Transfers -->
+      <div class="section-block">
+        <div class="section-header">
+          <h3>Recent Transfers</h3>
+          <button class="btn-text-sm" id="btn-see-all">See all</button>
+        </div>
+        <div class="txn-list" id="txn-list">
+          <div class="txn-empty">
+            <i class="fas fa-inbox"></i>
+            <p>No transfers yet. Send data to get started!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-screen="dashboard-screen">
+          <i class="fas fa-house"></i>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-screen="transfer-screen" id="nav-transfer">
+          <i class="fas fa-arrow-right-arrow-left"></i>
+          <span>Transfer</span>
+        </button>
+        <button class="nav-item" id="nav-scan">
+          <div class="nav-scan-btn">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <span>Scan</span>
+        </button>
+        <button class="nav-item" id="nav-offers">
+          <i class="fas fa-gift"></i>
+          <span>Offers</span>
+        </button>
+        <button class="nav-item" id="nav-profile">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ═══════════════ TRANSFER SCREEN ═══════════════ -->
+    <section id="transfer-screen" class="screen">
+      <header class="screen-topbar">
+        <button class="icon-btn" id="btn-back-dashboard">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2>Send Data</h2>
+        <div style="width:40px"></div>
+      </header>
+
+      <!-- Contacts List -->
+      <div class="transfer-contacts" id="contacts-view">
+        <div class="search-bar">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" id="contact-search" placeholder="Search contacts..." autocomplete="off" />
+        </div>
+        <p class="section-label">Frequent Contacts</p>
+        <div class="contacts-list" id="contacts-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Amount Entry (Hidden initially) -->
+      <div class="amount-entry hidden" id="amount-entry">
+        <div class="selected-contact" id="selected-contact-display">
+          <div class="contact-avatar-lg">
+            <span id="selected-avatar-letter">A</span>
+          </div>
+          <div>
+            <h3 id="selected-name">Contact Name</h3>
+            <p id="selected-number">+91 98765 43210</p>
+          </div>
+        </div>
+
+        <div class="amount-display">
+          <div class="amount-value-wrap">
+            <span class="amount-value" id="amount-value">0</span>
+            <span class="amount-suffix" id="amount-suffix">MB</span>
+          </div>
+          <p class="amount-available">Available: <span id="available-balance">1500</span> MB</p>
+        </div>
+
+        <!-- Quick Select -->
+        <div class="quick-chips">
+          <button class="chip" data-amount="100">100 MB</button>
+          <button class="chip" data-amount="250">250 MB</button>
+          <button class="chip" data-amount="500">500 MB</button>
+          <button class="chip active" data-amount="1000">1 GB</button>
+        </div>
+
+        <!-- Numeric Keypad -->
+        <div class="keypad" id="numeric-keypad">
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key key-unit" data-key="unit" id="key-unit">MB</button>
+          <button class="key" data-key="0">0</button>
+          <button class="key key-delete" data-key="delete"><i class="fas fa-delete-left"></i></button>
+        </div>
+
+        <!-- Slide to Send -->
+        <div class="slide-to-send" id="slide-to-send">
+          <div class="slide-track">
+            <div class="slide-thumb" id="slide-thumb">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+            <span class="slide-label">Slide to Send</span>
+            <div class="slide-shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SUCCESS SCREEN ═══════════════ -->
+    <section id="success-screen" class="screen">
+      <div class="success-content">
+        <div class="success-ring">
+          <svg class="checkmark-svg" viewBox="0 0 120 120">
+            <circle class="checkmark-circle" cx="60" cy="60" r="54" />
+            <path class="checkmark-check" d="M35 60 L52 77 L85 44" />
+          </svg>
+        </div>
+        <h2 class="success-title">Transfer Successful!</h2>
+        <p class="success-detail" id="success-detail">500 MB sent to Aarav</p>
+        <div class="success-card">
+          <div class="success-row">
+            <span>Amount</span>
+            <span class="accent" id="success-amount">500 MB</span>
+          </div>
+          <div class="success-row">
+            <span>To</span>
+            <span id="success-to">Aarav Sharma</span>
+          </div>
+          <div class="success-row">
+            <span>Txn ID</span>
+            <span id="success-txn-id">DPE2026041001</span>
+          </div>
+          <div class="success-row">
+            <span>Time</span>
+            <span id="success-time">10:25 AM</span>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-back-home">
+          <span>Back to Home</span>
+          <i class="fas fa-house"></i>
+        </button>
+        <button class="btn-ghost" id="btn-share-receipt">
+          <i class="fas fa-share-from-square"></i> Share Receipt
+        </button>
+      </div>
+      <div class="confetti-container" id="confetti-container"></div>
+    </section>
+
+    <!-- ═══════════════ HISTORY SCREEN ═══════════════ -->
+    <section id="history-screen" class="screen">
+      <header class="screen-topbar">
+        <button class="icon-btn" id="btn-back-from-history">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <h2>Transaction History</h2>
+        <div style="width:40px"></div>
+      </header>
+      <div class="history-list" id="history-list">
+        <div class="txn-empty">
+          <i class="fas fa-inbox"></i>
+          <p>No transactions yet</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
